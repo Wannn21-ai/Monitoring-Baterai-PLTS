@@ -1,7 +1,7 @@
 // --- 1. KONFIGURASI BLYNK ---
-#define BLYNK_TEMPLATE_ID "TMPL6dBXbJ48a"
-#define BLYNK_TEMPLATE_NAME "pemantauan baterai PLTS"
-#define BLYNK_AUTH_TOKEN "ury5Wo0POk1Iu9qHYQ8_lYsXdE6yUat0"
+#define BLYNK_TEMPLATE_ID "EXAMPLE"
+#define BLYNK_TEMPLATE_NAME "EXAMPLE"
+#define BLYNK_AUTH_TOKEN "EXAMPLE"
 
 #define BLYNK_PRINT Serial
 
@@ -11,8 +11,8 @@
 #include <Adafruit_INA219.h>
 
 // --- 2. KONFIGURASI WIFI & PIN ---
-char ssid[] = "OPPO A52";
-char pass[] = "87654321";
+char ssid[] = "SSID";
+char pass[] = "PASS";
 
 const int buzzerPin = D5; // Pin D5 (GPIO 14) untuk Buzzer
 
@@ -61,7 +61,7 @@ void kirimDataSensor() {
   float soc = ((tegangan - minVolt) / (maxVolt - minVolt)) * 100.0;
   soc = constrain(soc, 0.0, 100.0);
 
-  // --- CEK KONDISI BATERAI (STATUS BAHASA INDONESIA) ---
+  // --- CEK KONDISI BATERAI ---
   String statusBaterai = "KONDISI NORMAL";
 
   if (tegangan <= 1.5) {
@@ -94,9 +94,8 @@ void kirimDataSensor() {
   Blynk.virtualWrite(V0, tegangan);
   Blynk.virtualWrite(V1, arus_A);
   Blynk.virtualWrite(V2, daya_W);
-  Blynk.virtualWrite(V4, soc);           // Sesuai Battery Level (V4) di Blynk lu
-  Blynk.virtualWrite(V5, statusBaterai); // Sesuaikan pin ini dengan widget Label Status lu
-}
+  Blynk.virtualWrite(V4, soc);           
+  Blynk.virtualWrite(V5, statusBaterai); 
 
 void setup() {
   Serial.begin(115200);
@@ -106,7 +105,7 @@ void setup() {
   Wire.begin(); // SDA = D2, SCL = D1
 
   if (!ina219.begin()) {
-    Serial.println("Gagal nemu INA219! Cek kabel D1/D2 atau solderannya.");
+    Serial.println("INA219 Gagal! Cek kabel D1/D2 atau solderannya.");
     while (1) { delay(10); }
   }
 
